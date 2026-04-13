@@ -165,10 +165,14 @@ export class AccountService {
       return false
     }
 
-    if (account.provider === 'gmail') {
-      await this.options.providers.gmail.disconnect(account)
-    } else {
-      await this.options.providers.yahoo.disconnect(account)
+    try {
+      if (account.provider === 'gmail') {
+        await this.options.providers.gmail.disconnect(account)
+      } else {
+        await this.options.providers.yahoo.disconnect(account)
+      }
+    } catch {
+      // Local disconnect must still succeed even if provider-side revocation fails.
     }
 
     this.options.accountRepository.remove(accountId)

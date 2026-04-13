@@ -129,14 +129,16 @@ function installFetchMock(options?: {
   emptyThreads?: boolean
   failMarkRead?: boolean
   failDownload?: boolean
+  mutableAccounts?: Array<(typeof accountsPayload.accounts)[number]>
 }) {
+  const mutableAccounts = options?.mutableAccounts ?? [...accountsPayload.accounts]
   const fetchMock = vi.fn(
     async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === 'string' ? input : input.toString()
       const method = init?.method ?? 'GET'
 
       if (method === 'GET' && url === '/api/accounts') {
-        return jsonResponse(accountsPayload)
+        return jsonResponse({ accounts: mutableAccounts })
       }
 
       if (method === 'GET' && url === '/api/mail/threads') {
@@ -206,6 +208,13 @@ function installFetchMock(options?: {
       }
 
       if (method === 'DELETE' && url.startsWith('/api/accounts/')) {
+        const accountId = url.replace('/api/accounts/', '')
+        const accountIndex = mutableAccounts.findIndex((account) => account.id === accountId)
+
+        if (accountIndex >= 0) {
+          mutableAccounts.splice(accountIndex, 1)
+        }
+
         return new Response(null, { status: 204 })
       }
 
@@ -350,6 +359,28 @@ describe('App', () => {
     expect(
       screen.getByText(/Choose the real mailbox that should send this message/i),
     ).toBeInTheDocument()
+  })
+
+  it('disconnects a linked account from the accounts panel', async () => {
+    const fetchMock = installFetchMock({
+      mutableAccounts: [...accountsPayload.accounts],
+    })
+
+    render(<App />)
+
+    await screen.findByRole('button', { name: /Second thread/i })
+    fireEvent.click(screen.getByRole('button', { name: /Accounts/i }))
+    fireEvent.click(screen.getAllByRole('button', { name: /Disconnect/i })[0]!)
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith('/api/accounts/acct-gmail', {
+        method: 'DELETE',
+      })
+    })
+    await waitFor(() => {
+      expect(screen.queryByText('gmail@example.com')).not.toBeInTheDocument()
+    })
+    expect(await screen.findByText(/Account disconnected/i)).toBeInTheDocument()
   })
 
   it('filters inbox threads from the top search bar', async () => {
