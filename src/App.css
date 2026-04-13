@@ -1,0 +1,706 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f4;
+  --surface-hover: #f7faff;
+  --surface-active: #d3e3fd;
+  --surface-strong: #c2e7ff;
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --muted-strong: #444746;
+  --border: #dde3ea;
+  --accent: #0b57d0;
+  --accent-soft: #e8f0fe;
+  --danger: #b3261e;
+  --danger-soft: #fce8e6;
+  --success: #137333;
+  --shadow-soft: 0 1px 2px rgba(60, 64, 67, 0.1), 0 2px 6px rgba(60, 64, 67, 0.08);
+}
+
+.onemail-app {
+  min-height: 100dvh;
+  padding: 0.75rem 1rem 1rem;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app-bar {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.app-bar__leading,
+.app-bar__trailing,
+.brand-lockup,
+.detail-header__lead,
+.detail-actions,
+.thread-row__meta,
+.message-card__meta,
+.attachment-row,
+.card__header,
+.connected-account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-bar__trailing,
+.detail-actions,
+.attachment-row {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.menu-button {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button span {
+  width: 18px;
+  height: 2px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--muted-strong);
+}
+
+.brand-lockup {
+  gap: 0.625rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface-strong);
+  color: var(--accent);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-copy strong {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-copy span,
+.app-pill,
+.status-banner__tone,
+.message-card__label,
+.field-helper,
+.thread-row__meta,
+.attachment-caption,
+.sidebar-panel__label {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.search-shell {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 0.6rem;
+  padding: 0 1rem;
+  border-radius: 24px;
+  background: var(--surface-muted);
+}
+
+.search-shell__prefix {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.search-shell input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.app-pill {
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.app-pill--state {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.topbar-button,
+.primary-button,
+.detail-actions button,
+.account-panel__group button,
+.attachment-chip,
+.nav-chip,
+.compose-trigger {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.topbar-button,
+.primary-button,
+.detail-actions button,
+.account-panel__group button,
+.compose-trigger {
+  padding: 0.72rem 1rem;
+}
+
+.topbar-button:hover,
+.primary-button:hover,
+.detail-actions button:hover,
+.account-panel__group button:hover,
+.attachment-chip:hover,
+.nav-chip:hover,
+.compose-trigger:hover,
+.thread-row:hover {
+  background: var(--surface-hover);
+}
+
+.topbar-button:active,
+.primary-button:active,
+.detail-actions button:active,
+.account-panel__group button:active,
+.attachment-chip:active,
+.nav-chip:active,
+.compose-trigger:active,
+.thread-row:active {
+  transform: scale(0.99);
+}
+
+.primary-button,
+.compose-trigger {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.compose-trigger {
+  width: fit-content;
+  padding: 0.95rem 1.45rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.compose-trigger--active,
+.nav-chip--active {
+  background: var(--surface-active);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.status-banner__tone {
+  flex: none;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.status-banner__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.status-banner__copy strong {
+  font-size: 0.92rem;
+}
+
+.status-banner--error {
+  border-color: #f2c7c5;
+  background: #fff8f7;
+}
+
+.status-banner--error .status-banner__tone {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.mail-frame {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.mail-frame__sidebar,
+.mail-frame__content {
+  min-width: 0;
+}
+
+.sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.sidebar-panel__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-panel__label {
+  margin: 0;
+  padding: 0 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nav-chip {
+  justify-content: space-between;
+  padding: 0.72rem 0.95rem;
+  text-align: left;
+}
+
+.sidebar-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+}
+
+.sidebar-stat span {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.account-pill,
+.connected-account,
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.account-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.8rem 0.95rem;
+}
+
+.account-pill__topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.soft-badge {
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--muted-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.card__header,
+.message-card,
+.reply-box,
+.account-panel__group,
+.card--detail,
+.card--thread-list {
+  padding: 1rem 1.15rem;
+}
+
+.card--detail,
+.card--thread-list {
+  min-height: calc(100dvh - 126px);
+}
+
+.card__header {
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.card__header--detail {
+  align-items: center;
+}
+
+.detail-header__lead {
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin: 0 0 0.28rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card h2 {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.section-copy,
+.thread-detail__account,
+.message-card p,
+.empty-state p,
+.connected-account p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.thread-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.thread-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.thread-skeleton__line {
+  display: block;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eef2f7 0%, #dfe7f5 50%, #eef2f7 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.thread-skeleton__line--title {
+  width: 42%;
+}
+
+.thread-skeleton__line--body {
+  width: 78%;
+}
+
+.thread-skeleton__line--meta {
+  width: 34%;
+}
+
+.thread-row {
+  width: 100%;
+  padding: 0.92rem 1.15rem 0.8rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thread-row--selected {
+  background: var(--accent-soft);
+}
+
+.thread-row__line {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.thread-row__sender,
+.thread-row__subject {
+  font-size: 0.93rem;
+  line-height: 1.35;
+}
+
+.thread-row__sender {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thread-row__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.thread-row__subject,
+.thread-row__snippet {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thread-row__subject {
+  font-weight: 600;
+}
+
+.thread-row__snippet {
+  color: var(--muted);
+}
+
+.thread-row__time {
+  color: var(--muted-strong);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.thread-row__meta {
+  justify-content: space-between;
+  margin-top: 0.45rem;
+}
+
+.thread-row__state {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.empty-state__headline {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.message-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  max-height: 50dvh;
+  overflow: auto;
+  padding: 1rem 1.15rem;
+}
+
+.message-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.message-card__meta {
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.65rem;
+}
+
+.message-card__label {
+  margin: 0 0 0.12rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.back-button {
+  padding: 0.72rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--muted-strong);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.back-button:hover {
+  background: var(--surface-hover);
+}
+
+.back-button:active {
+  transform: scale(0.99);
+}
+
+.reply-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.reply-box__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.reply-box textarea,
+.card input,
+.card select,
+.card textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfcff;
+  color: var(--text);
+  font: inherit;
+}
+
+.field-stack,
+.file-picker,
+.account-panel__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.attachment-chip {
+  padding: 0.55rem 0.8rem;
+}
+
+.connected-account {
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+}
+
+.danger-button {
+  color: var(--danger);
+  background: #fff8f7;
+  border-color: #f2c7c5;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 1240px) {
+  .mail-frame {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+
+  .thread-row__line {
+    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 1080px) {
+  .app-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .app-bar__trailing {
+    justify-content: flex-start;
+  }
+
+  .mail-frame {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+
+  .card--detail,
+  .card--thread-list {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .onemail-app {
+    padding: 0.75rem;
+  }
+
+  .mail-frame {
+    grid-template-columns: 1fr;
+  }
+
+  .mail-frame__sidebar {
+    grid-row: auto;
+  }
+
+  .mail-frame__content {
+    grid-column: auto;
+  }
+
+  .thread-row__line {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .thread-row__summary {
+    display: grid;
+    gap: 0.08rem;
+  }
+
+  .app-bar__trailing {
+    flex-wrap: wrap;
+  }
+
+  .detail-actions {
+    justify-content: flex-start;
+  }
+}
